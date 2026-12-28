@@ -1,7 +1,7 @@
 #include<stdio.h>
 #define MAX 20
 
-int s[MAX],top=-1;
+int s[MAX], top=-1;
 
 void push() {
     int x;
@@ -25,9 +25,10 @@ void display() {
     int i;
     if(top==-1)
         printf("Stack is Empty");
-    else
+    else {
         for(i=top;i>=0;i--)
             printf("\n%d",s[i]);
+    }
 }
 
 int main() {

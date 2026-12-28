@@ -8,7 +8,8 @@
 // b. Remove an obsolete part (by part number or model number)
 // c. Search and display part details (by part number or model number)
 
-// All three operations happen frequently without any order. Choose suitable data structure that results in thebest performance
+// All three operations happen frequently without any order. Choose suitable data structure that
+ results in thebest performance
 #include<stdio.h>
 #include<string.h>
 

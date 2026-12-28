@@ -8,86 +8,87 @@
 #include<stdlib.h>
 #include<string.h>
 
-struct node {
- char usn[20],name[20],dept[20];
- int sem;
- struct node *next;
-} *head=NULL;
+struct Student {
+    char usn[20],name[20],dept[20];
+    int sem;
+    struct Student *next;
+} *head=NULL,*p,*t;
 
 void create() {
- struct node *n,*t=head;
- n=malloc(sizeof(struct node));
- printf("Enter USN Name Sem Dept: ");
- scanf("%s%s%d%s",n->usn,n->name,&n->sem,n->dept);
- n->next=NULL;
- if(head==NULL) head=n;
- else {
-  while(t->next) t=t->next;
-  t->next=n;
- }
+    p=malloc(sizeof(struct Student));
+    printf("Enter USN Name Sem Dept: ");
+    scanf("%s%s%d%s",p->usn,p->name,&p->sem,p->dept);
+    p->next=head;
+    head=p;
 }
 
 void display() {
- struct node *t=head;
- while(t) {
-  printf("\n%s %s %d %s",t->usn,t->name,t->sem,t->dept);
-  t=t->next;
- }
+    for(t=head;t!=NULL;t=t->next)
+        printf("\n%s %s %d %s",t->usn,t->name,t->sem,t->dept);
 }
 
 void semester() {
- struct node *t=head;
- int s;
- printf("Enter semester: ");
- scanf("%d",&s);
- while(t) {
-  if(t->sem==s) printf("\n%s %s",t->usn,t->name);
-  t=t->next;
- }
+    int s;
+    printf("Enter sem: ");
+    scanf("%d",&s);
+    for(t=head;t!=NULL;t=t->next)
+        if(t->sem==s)
+            printf("\n%s %s %d %s",t->usn,t->name,t->sem,t->dept);
 }
 
 void insert() {
- struct node *t=head,*n;
- char name[20];
- printf("After name: ");
- scanf("%s",name);
- while(t && strcmp(t->name,name)) t=t->next;
- if(!t) { printf("Not found"); return; }
- n=malloc(sizeof(struct node));
- printf("Enter USN Name Sem Dept: ");
- scanf("%s%s%d%s",n->usn,n->name,&n->sem,n->dept);
- n->next=t->next;
- t->next=n;
+    char name[20];
+    printf("Enter existing name: ");
+    scanf("%s",name);
+
+    for(t=head;t!=NULL;t=t->next)
+        if(strcmp(t->name,name)==0) {
+            p=malloc(sizeof(struct Student));
+            printf("Enter USN Name Sem Dept: ");
+            scanf("%s%s%d%s",p->usn,p->name,&p->sem,p->dept);
+            p->next=t->next;
+            t->next=p;
+            return;
+        }
+    printf("Not found");
 }
 
 void delete() {
- struct node *t=head,*p=NULL;
- char usn[20];
- printf("Enter USN: ");
- scanf("%s",usn);
- while(t && strcmp(t->usn,usn)) {
-  p=t; t=t->next;
- }
- if(!t) { printf("Not found"); return; }
- if(p) p->next=t->next;
- else head=t->next;
- free(t);
- printf("Deleted");
+    char id[20];
+    struct Student *prev=NULL;
+    printf("Enter USN: ");
+    scanf("%s",id);
+
+    for(t=head;t!=NULL && strcmp(t->usn,id)!=0;t=t->next)
+        prev=t;
+
+    if(t==NULL) printf("Not found");
+    else {
+        if(prev==NULL) head=t->next;
+        else prev->next=t->next;
+        free(t);
+        printf("Deleted");
+    }
 }
 
 int main() {
- int ch;
- do {
-  printf("\n1.Create 2.Display 3.Semester");
-  printf("\n4.Insert 5.Delete 6.Exit\n");
-  scanf("%d",&ch);
-  switch(ch) {
-   case 1:create(); break;
-   case 2:display(); break;
-   case 3:semester(); break;
-   case 4:insert(); break;
-   case 5:delete(); break;
-  }
- }while(ch!=6);
- return 0;
+    int ch;
+    do {
+        printf("\n1.Create 2.Display 3.Semester");
+        printf("\n4.Insert 5.Delete 6.Exit");
+        printf("\nEnter choice: ");
+        scanf("%d",&ch);
+
+        switch(ch) {
+            case 1:create(); break;
+            case 2:display(); break;
+            case 3:semester(); break;
+            case 4:insert(); break;
+            case 5:delete(); break;
+            case 6:printf("Exit"); break;
+            default:printf("Wrong choice");
+        }
+    } while(ch!=6);
+
+    return 0;
 }

@@ -9,7 +9,6 @@
 // • Open brackets must be closed in the correct order.
 #include<stdio.h>
 #include<ctype.h>
-#include<string.h>
 
 char s[50];
 int top=-1;
@@ -23,9 +22,9 @@ char pop() {
 }
 
 int priority(char x) {
-    if(x=='^') return 3;
-    if(x=='*'||x=='/'||x=='%') return 2;
     if(x=='+'||x=='-') return 1;
+    if(x=='*'||x=='/'||x=='%') return 2;
+    if(x=='^') return 3;
     return 0;
 }
 
@@ -33,14 +32,13 @@ int main() {
     char in[50],post[50],x;
     int i,k=0;
 
-    printf("Enter expression: ");
-    scanf("%49s",in);
+    printf("Enter infix: ");
+    scanf("%s",in);
 
     for(i=0;in[i];i++) {
         x=in[i];
 
-        if(isalnum(x))
-            post[k++]=x;
+        if(isalnum(x)) post[k++]=x;
 
         else if(x=='('||x=='{'||x=='[')
             push(x);
@@ -59,7 +57,6 @@ int main() {
             }
             pop();
         }
-
         else {
             while(top!=-1 && priority(s[top])>=priority(x))
                 post[k++]=pop();
@@ -67,13 +64,7 @@ int main() {
         }
     }
 
-    while(top!=-1) {
-        if(s[top]=='('||s[top]=='{'||s[top]=='[') {
-            printf("Invalid Expression");
-            return 0;
-        }
-        post[k++]=pop();
-    }
+    while(top!=-1) post[k++]=pop();
 
     post[k]='\0';
     printf("Postfix: %s",post);
